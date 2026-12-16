@@ -1,4 +1,4 @@
-# KI-Automation · Tag 09 · Student
+# KI-Projektmanager · Tag 09 · Student
 
 1.8 Orchestrierung und Swarms · Lindgrün Haustechnik (fiktiv) · Donnerstag, 17. Dezember 2026
 
