@@ -1,62 +1,7 @@
 {
-  "logo.hell": {
-    "datei": "logo-caslon-farbig-transparent.png",
-    "url": "https://futureway-akademie.de/marke/logo-caslon-farbig-transparent.png",
-    "regel": "Heller Grund: Kopfzeile, Dokumente"
-  },
-  "logo.dunkel": {
-    "datei": "logo-caslon-weiss.svg",
-    "url": "https://futureway-akademie.de/marke/logo-caslon-weiss.svg",
-    "regel": "Dunkler Grund: ganz weiß"
-  },
-  "bildmarke.hell": {
-    "datei": "bildmarke-farbig-3-2x.png",
-    "url": "https://futureway-akademie.de/marke/bildmarke-farbig-3-2x.png",
-    "regel": "Nur wo das Logo zu breit ist; nicht neben dem vollen Logo"
-  },
-  "bildmarke.dunkel": {
-    "datei": "bildmarke-weiss.svg",
-    "url": "https://futureway-akademie.de/marke/bildmarke-weiss.svg",
-    "regel": "weiß, dunkler Grund"
-  },
-  "bildmarke.farbe_vektor": {
-    "datei": "bildmarke-verlauf.svg",
-    "url": "https://futureway-akademie.de/marke/bildmarke-verlauf.svg",
-    "regel": "Bildmarke im Verlauf des CTA – Quelle für die Verlaufsfarben"
-  },
-  "schrift.archivo_400": {
-    "datei": "Archivo-Regular.ttf",
-    "url": "https://futureway-akademie.de/marke/schriften/Archivo-Regular.ttf",
-    "regel": "Fließtext"
-  },
-  "schrift.archivo_500": {
-    "datei": "Archivo-Medium.ttf",
-    "url": "https://futureway-akademie.de/marke/schriften/Archivo-Medium.ttf",
-    "regel": "Überschriften, Laufweite −0,03 em"
-  },
-  "schrift.archivo_600": {
-    "datei": "Archivo-SemiBold.ttf",
-    "url": "https://futureway-akademie.de/marke/schriften/Archivo-SemiBold.ttf",
-    "regel": "Hervorhebungen, Knöpfe, Zahlen"
-  },
-  "schrift.archivo_800": {
-    "datei": "Archivo-ExtraBold.ttf",
-    "url": "https://futureway-akademie.de/marke/schriften/Archivo-ExtraBold.ttf",
-    "regel": "große Zahlen"
-  },
-  "schrift.instrument_serif_kursiv": {
-    "datei": "InstrumentSerif-Italic.ttf",
-    "url": "https://futureway-akademie.de/marke/schriften/InstrumentSerif-Italic.ttf",
-    "regel": "einzelne Akzentwörter, nie ganze Überschriften"
-  },
-  "lizenz.archivo": {
-    "datei": "OFL-Archivo.txt",
-    "url": "https://futureway-akademie.de/marke/schriften/OFL-Archivo.txt",
-    "regel": null
-  },
-  "lizenz.instrument_serif": {
-    "datei": "OFL-InstrumentSerif.txt",
-    "url": "https://futureway-akademie.de/marke/schriften/OFL-InstrumentSerif.txt",
-    "regel": null
-  }
+  "logo-caslon-schwarz.svg": "https://portal.futureway-akademie.de/portal/logo-caslon-schwarz.svg",
+  "logo-caslon-weiss.svg": "https://futureway-akademie.de/marke/logo-caslon-weiss.svg",
+  "Geist-*.woff2": "https://portal.futureway-akademie.de/_next/static/immutable/media/ (Portal, Latin/Latin-Ext)",
+  "Newsreader-*.woff2": "https://portal.futureway-akademie.de/_next/static/immutable/media/ (Portal)",
+  "bildmarke-*.svg": "https://futureway-akademie.de/marke/"
 }
