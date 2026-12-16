@@ -1,0 +1,56 @@
+{
+  "kalenderwoche": 51,
+  "jahr": 2026,
+  "hinweis": "Übungsdaten, alle Angaben erfunden (Lindgrün Haustechnik GmbH, fiktiv).",
+  "auftraege": [
+    {
+      "nr": "S-5101",
+      "art": "Wartung",
+      "leistung": "Heizungswartung Gasbrennwert",
+      "status": "erledigt"
+    },
+    {
+      "nr": "S-5102",
+      "art": "Reparatur",
+      "leistung": "Thermostatventil tauschen",
+      "status": "erledigt"
+    },
+    {
+      "nr": "S-5103",
+      "art": "Reklamation",
+      "leistung": "Nacharbeit Spülkasten",
+      "status": "erledigt"
+    },
+    {
+      "nr": "S-5104",
+      "art": "Wartung",
+      "leistung": "Wartung Wärmepumpe",
+      "status": "verschoben",
+      "grund": "Kunde nicht angetroffen"
+    },
+    {
+      "nr": "S-5105",
+      "art": "Reklamation",
+      "leistung": "Küchenhahn tropft nach Monteurbesuch",
+      "status": "offen"
+    },
+    {
+      "nr": "S-5106",
+      "art": "Reparatur",
+      "leistung": "Heizkörper entlüften",
+      "status": "erledigt"
+    },
+    {
+      "nr": "S-5107",
+      "art": "Wartung",
+      "leistung": "Heizungswartung Öl",
+      "status": "erledigt"
+    },
+    {
+      "nr": "S-5108",
+      "art": "Reparatur",
+      "leistung": "Druckverlust Heizkreis",
+      "status": "erledigt"
+    }
+  ]
+}

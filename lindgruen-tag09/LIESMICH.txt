@@ -1,0 +1,39 @@
+Tag 9 - Orchestrierung und Swarms: Dein Team bekommt einen Chef
+
+So startest du:
+
+1. ZIP zuerst entpacken.
+   Windows: Rechtsklick auf die ZIP, dann "Alle extrahieren".
+   Mac: Doppelklick auf die ZIP.
+2. Den Ordner "lindgruen-tag09" öffnen.
+3. Doppelklick auf index.html. Das Dashboard öffnet sich im Browser.
+
+Oben auf der Seite gibt es diese Ansichten:
+- Tag auf einen Blick: Agenda, Tagesablauf, Übungen
+- Lernpfad: zuerst der rote Faden, dann Schritt für Schritt, wie ein Chef-Agent ein Team steuert - hier anfangen!
+- Praxis: Arbeitsblätter für Basis, Plus und Profi
+- Kosten und Kontrolle: Token schätzen, typische Fehler, drei Regeln
+- Selbsttest: Fragen zu allem, was du heute baust
+- Heute gelernt: Merksätze und das Gesamtbild
+- Folien: alle Folien des Tages
+- Ordnersystem: wo was liegt
+
+Dein Team von gestern (Tag 08) ist schon da:
+- .claude/agents/: eingangs-agent, antwort-agent, pruef-agent
+- team-steckbrief/ und teams/<eure Abteilung>
+- Heute bekommt es einen Chef.
+
+Für die Basis-Übung:
+- In Claude (Bereich Code) den Ordner lindgruen-tag09 öffnen
+- Daten: daten/service-kw51.json und daten/vertrieb-kw51.json
+- Muster-Auftrag: chef-auftrag-kw51.md
+
+Für die Gruppenarbeit:
+- Start: euer Steckbrief team-steckbrief/<eure Abteilung>.md und euer Team teams/<eure Abteilung>/
+- abteilungen/<eure Abteilung>/ mit Ablaufbild, Chef-Auftrag, Protokoll, Kosten- und Fehlerprotokoll
+
+Dashboard neu bauen (nur nötig, wenn du Dateien änderst, braucht Python 3):
+Windows: Doppelklick auf start-windows.bat
+Mac:     Doppelklick auf start-mac.command
+
+Gesendet wird nichts. Alle Firmen, Personen und Daten sind erfunden.
