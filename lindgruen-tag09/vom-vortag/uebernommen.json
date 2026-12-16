@@ -44,5 +44,23 @@
     "teams/vertrieb/.mcp.json",
     "teams/vertrieb/CLAUDE.md",
     "uebergabe/raddatz.json"
+  ],
+  "vortag_titel": "Multi-Agent-Systeme · Tag 08",
+  "ansichten": [
+    {
+      "id": "rollen",
+      "titel": "Rollen und Rechte",
+      "datei": "dashboard/vom-vortag/30-rollen-und-rechte.html"
+    },
+    {
+      "id": "pruefschleife",
+      "titel": "Schleifen (Loops)",
+      "datei": "dashboard/vom-vortag/40-pruefschleife.html"
+    },
+    {
+      "id": "mcp",
+      "titel": "MCP und Teams",
+      "datei": "dashboard/vom-vortag/45-mcp.html"
+    }
   ]
 }
