@@ -298,7 +298,7 @@ def bauen():
     fehlt = [p for p in ziel if p not in baum]
     for p in fehlt:
         baum.append(p)
-        dateien[p] = "Diese Datei baust du heute – sie fehlt noch.\nWie das geht, steht unten unter „So legst du das an“.\nDanach das Dashboard neu bauen (start-mac.command / start-windows.bat)."
+        dateien[p] = "Diese Datei baust du heute – sie fehlt noch.\nWie das geht, steht im Ordnersystem unter „So legst du das an“.\nDanach das Dashboard neu bauen (start-mac.command / start-windows.bat)."
     bauen_wann = {p: (regel_fuer(p) or {}).get("wann", "") for p in ziel}
 
     lernpfad = None

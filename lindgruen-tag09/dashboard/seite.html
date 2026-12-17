@@ -164,6 +164,9 @@ details>div{padding-bottom:14px}
 #kopf-legende>span:first-child{font-size:13px;color:var(--leise);margin-right:2px}
 @media(max-width:700px){#kopf-legende{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}}
 .lp-hinweis{font-size:13px;color:var(--leise);margin-top:10px}
+.lp-vorschau{margin-top:12px}.lp-vorschau pre{margin-top:8px}
+.lp-sprung{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--akzent);border-radius:10px;color:var(--akzent);font-weight:600;font-size:14px;text-decoration:none}
+.lp-sprung:hover{background:var(--akzent);color:var(--flaeche)}
 @media(max-width:1000px){.lp-schaubild{grid-template-columns:minmax(0,1fr);max-width:560px}}
 .lp-bruecken{display:table}.lp-bruecken button{text-align:left}
 .lp-fuss{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:24px}
@@ -882,10 +885,29 @@ if (!lp?.stationen?.length) {
     }));
   }
   let ersteStation = true;
+  // Dateivorschau im Lernpfad: Text + Sprung ins Ordnersystem (dort „So legst du das an“)
+  function lpVorschau() {
+    const pre = el('pre');
+    const sprung = el('a', { href: '#', class: 'knopf lp-sprung' });
+    const box = el('div', { class: 'lp-vorschau', hidden: '' }, sprung, pre);
+    box.setze = p => {
+      box.hidden = !p;
+      if (!p) { pre.textContent = ''; return; }
+      pre.textContent = '# ' + p + '\n\n' + (dateien[p] ?? 'Keine Vorschau.');
+      const neu = FEHLT.has(p) || p in BAUEN;
+      sprung.textContent = neu ? 'So legst du das an – im Ordnersystem öffnen →' : 'Im Ordnersystem öffnen →';
+      sprung.onclick = e => {
+        e.preventDefault(); zeige('ordner'); dateiZeigen(p);
+        const an = $('o-anleitung');
+        if (an && an.childElementCount) an.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      };
+    };
+    return box;
+  }
   // Schaubild: Kästen mit art agent | skill | werkzeug | datei | regel | programm | modell | mensch
   function schaubild(kaesten) {
-    const vorschau = el('pre', { hidden: '' });
-    const raster = el('div', { class: 'schaubild lp-schaubild', style: '--n:' + Math.min(kaesten.length, 5) });
+    const vorschau = lpVorschau();
+    const raster =el('div', { class: 'schaubild lp-schaubild', style: '--n:' + Math.min(kaesten.length, 5) });
     const alle = kaesten.map((k, i) => {
       const hatDatei = k.datei && dateien[k.datei] != null;
       const kl = 'kasten art-' + (k.art || 'werkzeug') + (i < kaesten.length - 1 ? ' weiter' : '');
@@ -895,7 +917,7 @@ if (!lp?.stationen?.length) {
       if (hatDatei) kasten.onclick = () => {
         const an = kasten.getAttribute('aria-pressed') !== 'true';
         for (const x of raster.querySelectorAll('button.kasten')) x.setAttribute('aria-pressed', x === kasten && an);
-        vorschau.hidden = !an; vorschau.textContent = an ? '# ' + k.datei + '\n\n' + dateien[k.datei] : '';
+        vorschau.setze(an ? k.datei : null);
       };
       return kasten;
     });
@@ -913,13 +935,13 @@ if (!lp?.stationen?.length) {
     box.append(teil('Worum geht es?', ...absatz(s.worum)));
     if (s.schaubild?.length) box.append(teil(s.schaubild_titel || 'Wer macht was? Agenten, Skills, Werkzeuge und Dateien', schaubild(s.schaubild)));
     if (s.bruecken?.length) {
-      const vorschau = el('pre', { hidden: '' });
+      const vorschau = lpVorschau();
       const zeilen = s.bruecken.map(b => {
         const knopf = el('button', { type: 'button', 'aria-pressed': 'false' }, b.datei);
         knopf.onclick = () => {
           const an = knopf.getAttribute('aria-pressed') !== 'true';
           for (const x of box.querySelectorAll('.lp-bruecken button')) x.setAttribute('aria-pressed', x === knopf && an);
-          vorschau.hidden = !an; vorschau.textContent = an ? '# ' + b.datei + '\n\n' + (dateien[b.datei] ?? 'Keine Vorschau.') : '';
+          vorschau.setze(an ? b.datei : null);
         };
         return el('tr', {}, el('td', {}, knopf), el('td', {}, akzent(b.gestern || '')), el('td', {}, akzent(b.heute || '')));
       });
