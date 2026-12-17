@@ -1,6 +1,6 @@
 # KI-Projektmanager · Tag 09 · Student
 
-1.8 Orchestrierung und Swarms · Lindgrün Haustechnik (fiktiv) · Donnerstag, 17. Dezember 2026
+1.9 Orchestrierung und Swarms · Lindgrün Haustechnik (fiktiv) · Donnerstag, 17. Dezember 2026
 
 **Startordner (morgens):** [zip/ki-automation-tag09-student.zip](zip/ki-automation-tag09-student.zip) – entpacken, Ordner `lindgruen-tag09` in Claude Code öffnen,
 `index.html` doppelklicken (oder `start-mac.command` / `start-windows.bat`).

@@ -22,6 +22,19 @@ def lesen(datei):
         return datei.read_text(encoding="cp1252", errors="replace")
 
 
+def kursnummer(tag):
+    """Nummer im Untertitel = <Modul>.<Tag> (Tag 9 in Modul 1 → 1.9), fortlaufend nach Tagesnummer.
+    Das Modul kommt aus der Zahl vor dem Punkt im Untertitel (AZAV OS), ohne Angabe 1."""
+    unter = tag.get("untertitel") or ""
+    m = re.match(r"^(\d+)(?:\.\d+)?\s+", unter)
+    modul = m.group(1) if m else "1"
+    try:
+        nr = f"{modul}.{int(tag['nummer'])}"
+    except (KeyError, ValueError):
+        return unter
+    return f"{nr} {unter[m.end():] if m else unter}".strip()
+
+
 def pruefen(tag, folien):
     for feld in ("nummer", "titel", "datum"):
         if not tag.get(feld):
@@ -247,6 +260,8 @@ def bauen():
     tag = json.loads(lesen(PROJEKT / "tag.json"))
     folien = json.loads(lesen(PROJEKT / "folien.json"))
     pruefen(tag, folien)
+    if tag.get("untertitel"):
+        tag["untertitel"] = kursnummer(tag)
     # Sprechernotizen nur im Dozenten-Dashboard, nicht im Paket für Teilnehmende
     if not tag.get("sprechernotizen", False):
         folien = [{k: v for k, v in f.items() if k != "notizen"} for f in folien]
