@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>__TITEL__</title>
+<script>
+// Farbschema vor dem ersten Zeichnen setzen (kein Aufblitzen): hell | dunkel | system (Standard)
+(() => {
+  const wahl = (() => { try { return localStorage.getItem('dashboard-thema') || 'system'; } catch (e) { return 'system'; } })();
+  const dunkel = wahl === 'dunkel' || (wahl === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.thema = dunkel ? 'dunkel' : 'hell';
+  document.documentElement.dataset.wahl = wahl;
+})();
+</script>
 <style>
 /* MASTER-DESIGN – gleich wie tag06/tag07. Nicht pro Tag ändern, sondern im Master. */
 /* CI FutureWay KI Akademie im Stil des Portals (portal.futureway-akademie.de): Werte in master/ci/ci.json, Plan master/ci/BAUPLAN.md */
@@ -48,6 +57,13 @@ em{font-style:normal;color:var(--akzent)}
 :is(h1,h2){font-family:var(--titelschrift);font-weight:400;letter-spacing:-.005em}h1{font-size:30px}
 #titel nav.filter{flex-basis:100%}html{scroll-padding-top:160px}
 :is(h1,h2) em{color:var(--akzent)}
+:root[data-thema=hell]{color-scheme:light}:root[data-thema=dunkel]{color-scheme:dark}
+.logo-dunkel{display:none}:root[data-thema=dunkel] .logo-hell{display:none}:root[data-thema=dunkel] .logo-dunkel{display:block}
+#thema{display:inline-flex;border:1px solid var(--linie);border-radius:10px;padding:3px;gap:2px;background:var(--flaeche);margin-left:auto}
+#thema button{min-height:36px;padding:4px 12px;border:0;border-radius:7px;background:transparent;color:var(--leise);font:500 14px/1 var(--schrift,inherit);cursor:pointer}
+#thema button[aria-pressed=true]{background:var(--ink);color:var(--flaeche)}
+#thema button:focus-visible{outline:3px solid var(--akzent);outline-offset:1px}
+@media print{#thema{display:none}}
 #marke{display:flex;align-items:center;gap:16px}#marke picture{flex:none;line-height:0}#marke img{height:28px;width:auto}#marke-trenner{width:1px;align-self:stretch;background:var(--linie)}
 #titel{background:var(--flaeche)}
 @media(max-width:700px){#marke img{height:26px}}
@@ -210,14 +226,19 @@ input,textarea,select{border-radius:6px}
   <div>
     <div id="marke">
       <picture>
-        <source srcset="dashboard/marke/logo-caslon-weiss.svg" media="(prefers-color-scheme: dark)">
-        <img src="dashboard/marke/logo-caslon-schwarz.svg" alt="FutureWay KI Akademie">
+        <img class="logo-hell" src="dashboard/marke/logo-caslon-schwarz.svg" alt="FutureWay KI Akademie">
+        <img class="logo-dunkel" src="dashboard/marke/logo-caslon-weiss.svg" alt="FutureWay KI Akademie">
       </picture>
       <span id="marke-trenner" aria-hidden="true"></span>
     <div>
       <h1 id="kopf-titel"></h1>
       <p class="leise" id="kopf-unter"></p>
     </div>
+    </div>
+    <div id="thema" role="group" aria-label="Farbschema">
+      <button type="button" data-wahl="hell" aria-pressed="false">Hell</button>
+      <button type="button" data-wahl="dunkel" aria-pressed="false">Dunkel</button>
+      <button type="button" data-wahl="system" aria-pressed="false">System</button>
     </div>
     <nav class="filter" aria-label="Ansicht" id="nav"></nav>
     <div id="kopf-legende" aria-label="Legende" hidden></div>
@@ -305,6 +326,22 @@ const akzent = text => {
 };
 const ohneSterne = t => String(t ?? '').replace(/\*/g, '');
 const titelVon = f => ohneSterne(f.daten?.titel || f.daten?.text || f.daten?.abfrage?.frage || f.typ);
+
+// Farbschema: Hell | Dunkel | System (Wahl bleibt im Browser gespeichert)
+{
+  const html = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+  const anwenden = wahl => {
+    html.dataset.wahl = wahl;
+    html.dataset.thema = wahl === 'dunkel' || (wahl === 'system' && mq.matches) ? 'dunkel' : 'hell';
+    for (const b of document.querySelectorAll('#thema button')) b.setAttribute('aria-pressed', b.dataset.wahl === wahl);
+  };
+  for (const b of document.querySelectorAll('#thema button')) b.onclick = () => {
+    try { localStorage.setItem('dashboard-thema', b.dataset.wahl); } catch (e) {}
+    anwenden(b.dataset.wahl);
+  };
+  mq.addEventListener?.('change', () => { if (html.dataset.wahl === 'system') anwenden('system'); });
+  anwenden(html.dataset.wahl || 'system');
+}
 
 // Kopf
 document.title = tag.titel;
