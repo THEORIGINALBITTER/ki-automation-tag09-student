@@ -103,6 +103,24 @@
         ".claude/agents/eingangs-agent.md",
         ".claude/agents/antwort-agent.md",
         ".claude/agents/pruef-agent.md"
+      ],
+      "videos": [
+        {
+          "titel": "Multi-Agent Orchestration Explained: From Patterns to Production",
+          "kanal": "scrollypedia",
+          "url": "https://www.youtube.com/watch?v=EtSO9vU84ws",
+          "dauer": "10 Min",
+          "sprache": "en",
+          "warum": "Fünf Muster im Überblick: Chef mit Helfern, Kette, Schwarm und mehr. Gut zum Vergleichen mit unseren vier *Mustern*."
+        },
+        {
+          "titel": "How Anthropic Builds Multi-Agent Systems: Patterns and Pitfalls",
+          "kanal": "Databricks Events",
+          "url": "https://www.youtube.com/watch?v=IPu3HwtQb18",
+          "dauer": "18 Min",
+          "sprache": "en",
+          "warum": "Ein Architekt von Anthropic: Viele Teams bauen zu früh mehrere Agenten. Erst ein Agent, dann nur bei gutem Grund ein Team."
+        }
       ]
     },
     {
@@ -217,6 +235,24 @@
           "titel": "Warum ist die *Sitzung* der Chef?",
           "text": "In Claude Code starten Subagents selbst keine weiteren Subagents. Deshalb verteilt deine Sitzung an die Helfer – der Skill bericht-chef sagt ihr, wie."
         }
+      ],
+      "videos": [
+        {
+          "titel": "Claude Code Sub-Agents erklärt – Mit Claude ein Team bauen",
+          "kanal": "Moritz Brandes",
+          "url": "https://www.youtube.com/watch?v=8ex-HOTYOmM",
+          "dauer": "18 Min",
+          "sprache": "de",
+          "warum": "Zeigt in Claude Code, wie Subagents als Helfer entstehen. Deine Sitzung ist dabei der *Chef*."
+        },
+        {
+          "titel": "Multi Agent Systems Explained: How AI Agents & LLMs Work Together",
+          "kanal": "IBM Technology",
+          "url": "https://www.youtube.com/watch?v=sWH0T4Zez6I",
+          "dauer": "8 Min",
+          "sprache": "en",
+          "warum": "Kurz am Whiteboard: Wie mehrere Agenten zusammenarbeiten und wer sie koordiniert."
+        }
       ]
     },
     {
@@ -310,6 +346,17 @@
             }
           ]
         }
+      ],
+      "videos": [
+        {
+          "titel": "7 agent orchestration patterns backed by research",
+          "kanal": "CS Dojo",
+          "url": "https://www.youtube.com/watch?v=IA6tr2Vq-3s",
+          "dauer": "14 Min",
+          "sprache": "en",
+          "ab": 560,
+          "warum": "Ab 9:20: Der Chef als Engpass und warum Anweisungen unverändert bei den Helfern ankommen müssen. Ein Fehler im *Auftrag* geht an alle."
+        }
       ]
     },
     {
@@ -374,7 +421,26 @@
         ],
         "richtig": 1,
         "erklaerung": "Nur gleiche Felder und gleiche Wörter lassen sich addieren. Das Modell ist egal."
-      }
+      },
+      "videos": [
+        {
+          "titel": "Claude Code Agent Teams: Mehrere KI-Agents coden parallel",
+          "kanal": "IchBinFabian | Fabian Bitzer",
+          "url": "https://www.youtube.com/watch?v=Ag6Ly61Mc3E",
+          "dauer": "12 Min",
+          "sprache": "de",
+          "warum": "Live-Demo: Mehrere Agenten arbeiten gleichzeitig. Ab 9:16 sagt er, worauf man achten muss."
+        },
+        {
+          "titel": "KI: Schon wieder Dekaden vergangen – Prof. Dr. Christian Bauckhage über Agentenschwärme",
+          "kanal": "Mathe by Daniel Jung",
+          "url": "https://www.youtube.com/watch?v=l7pESZavZ7w",
+          "dauer": "98 Min",
+          "sprache": "de",
+          "ab": 458,
+          "warum": "Ab 7:38: 10.000 Agenten arbeiten an Mathe-Problemen zusammen. Zeigt, wohin *Schwärme* im Großen gehen."
+        }
+      ]
     },
     {
       "titel": "Token *vervielfachen* sich",
@@ -460,6 +526,24 @@
             ]
           }
         }
+      ],
+      "videos": [
+        {
+          "titel": "Warum dein Claude-Limit ständig leer ist und wie du es fixst (Tokens einfach erklärt)",
+          "kanal": "Marco Franz",
+          "url": "https://www.youtube.com/watch?v=DF-9lU1ehq0",
+          "dauer": "9 Min",
+          "sprache": "de",
+          "warum": "Ohne Fachsprache: Was Token sind, warum Claude Gelesenes immer wieder liest und wie man Subagents sparsam einsetzt."
+        },
+        {
+          "titel": "The Real Cost of AI Agents in 2026 (Token Prices vs the Loop)",
+          "kanal": "KodeKloud",
+          "url": "https://www.youtube.com/watch?v=I97FwirBidA",
+          "dauer": "4 Min",
+          "sprache": "en",
+          "warum": "Token werden billiger, die Rechnung steigt trotzdem: Die *Runden* treiben die Kosten."
+        }
       ]
     },
     {
@@ -539,6 +623,24 @@
               "text": "Zwei Helfer erledigen dasselbe, die Kosten verdoppeln sich."
             }
           ]
+        }
+      ],
+      "videos": [
+        {
+          "titel": "Agentic AI erklärt: Der Agent als Copilot und der Human-in-the-Loop",
+          "kanal": "EVACO GmbH",
+          "url": "https://www.youtube.com/watch?v=nJRtI5ppbn0",
+          "dauer": "6 Min",
+          "sprache": "de",
+          "warum": "An einer Kundenanfrage: Der Agent bereitet die Antwort vor, der Mensch *gibt frei*. Wie bei unseren Entwürfen."
+        },
+        {
+          "titel": "KI-Agenten: Was du ihnen niemals überlassen darfst",
+          "kanal": "Kris | KI-Agenten",
+          "url": "https://www.youtube.com/watch?v=qkKKdbj3qhk",
+          "dauer": "8 Min",
+          "sprache": "de",
+          "warum": "Der Agent meldet alles grün und irrt sich, er kostet Geld ohne Ergebnis: dazu vier Maßnahmen. Passt zu *Stiller Fehler* und *Endlosschleife*."
         }
       ]
     }

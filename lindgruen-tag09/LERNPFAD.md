@@ -15,6 +15,7 @@ Das Dashboard zeigt ihn als Ansicht „Lernpfad“ mit Fortschritt; die nächste
 | `vertiefung` | nein | Liste von Blöcken `{titel, text?, karten?: [{titel, text}], tabelle?: {kopf: [], zeilen: [[]]}}` – für Genaueres, das sonst einen eigenen Tab bräuchte. Pfade darin werden klickbar |
 | `ohne` / `mit` | nein | Gegenentwurf: was ohne schiefgeht, was mit besser ist |
 | `folien` | nein | Foliennummern zum Nachlesen |
+| `videos` | ja (ab Tag 10) | 1–2 YouTube-Videos zum Thema der Station: `{titel, kanal, url, dauer, sprache (de/en), ab?, warum}`. `ab` = Startsekunde, wenn nur ein Abschnitt passt. `warum`: ein Satz, was das Video zur Station beiträgt. Laden erst nach Klick (youtube-nocookie) |
 | `check` | ja (empfohlen) | `frage`, `optionen` (2–4), `richtig` (Nummer ab 0), `erklaerung` |
 
 ## Regeln
@@ -25,5 +26,6 @@ Das Dashboard zeigt ihn als Ansicht „Lernpfad“ mit Fortschritt; die nächste
 - Inhalte nur aus den Folien des Tages und den Dateien im Ordner. Nichts erfinden.
 - Sprechernotizen gehören nicht in den Lernpfad (das Student-Paket wird darauf geprüft).
 - Reihenfolge: vom Warum über das Wie zur eigenen Verantwortung („Du gibst frei“).
+- Videos: je Station 1–2, deutsch bevorzugt, sonst englisch mit Untertiteln; kurz (unter 20 Min) oder mit `ab` auf den passenden Abschnitt. Vor dem Eintragen Titel, Kanal, Länge, Sprache und Beschreibung/Kapitel auf YouTube prüfen (nur verfügbare, einbettbare Videos). Keine reinen Werbe- oder Verkaufsvideos. `warum` nur aus dem, was Beschreibung oder Kapitel wirklich sagen. Beispiel: `projekttage/tag09/lindgruen-tag09/lernpfad.json`.
 - Checks prüfen Verständnis, nicht Auswendiglernen; die falschen Antworten sind typische Denkfehler.
 - Beispiel: `projekttage/tag08/lindgruen-tag08/lernpfad.json`.

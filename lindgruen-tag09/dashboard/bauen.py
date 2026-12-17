@@ -111,6 +111,15 @@ def lernpfad_pruefen(lp, baum):
                 raise ValueError(f"lernpfad.json: Station {i}, Schaubild-Kasten {k} braucht titel und art ({', '.join(sorted(arten))})")
             if kasten.get("datei") and kasten["datei"] not in baum:
                 raise ValueError(f"lernpfad.json: Station {i}, Schaubild-Kasten {k} nennt {kasten['datei']!r}, die Datei gibt es nicht")
+        for k, v in enumerate(s.get("videos", []), 1):
+            m = re.search(r"(?:v=|youtu\.be/|embed/|shorts/)([A-Za-z0-9_-]{11})", v.get("url", ""))
+            if not v.get("titel") or not m:
+                raise ValueError(f"lernpfad.json: Station {i}, Video {k} braucht titel und eine YouTube-url")
+            if v.get("sprache", "de") not in ("de", "en"):
+                raise ValueError(f"lernpfad.json: Station {i}, Video {k}: sprache ist 'de' oder 'en'")
+            if not isinstance(v.get("ab", 0), int) or v.get("ab", 0) < 0:
+                raise ValueError(f"lernpfad.json: Station {i}, Video {k}: 'ab' ist die Startsekunde (ganze Zahl)")
+            v["id"] = m.group(1)
         c = s.get("check")
         if c is not None:
             if not c.get("frage") or not isinstance(c.get("optionen"), list) or len(c["optionen"]) < 2:

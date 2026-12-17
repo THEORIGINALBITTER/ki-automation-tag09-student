@@ -132,6 +132,50 @@ tools: Read, mcp__lindgruen__reklamationen_lesen,
     </ul></section>
   </div>
 
+  <h3 style="margin-top:28px">Beispiel 2: mit lokalem Schutz der Postfächer</h3>
+  <p>Beispiel 1 sperrt Senden und Terminal. <code>Read</code> steht aber in keiner Liste. Damit kann das QM-Team auch <code>../vertrieb/</code> öffnen, also fremde Ordner und Mails. Sollen Vertrieb und QM nicht an die Mails des anderen kommen, braucht es zwei Dinge: ein Werkzeug, das nur das eigene Postfach liest, und Sperren für fremde Ordner.</p>
+  <div class="paar" style="margin-top:16px">
+    <section class="karte"><h3 style="margin-top:0">teams/qm/.claude/settings.json mit Postfach-Schutz</h3><pre data-kein-link>{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "mcp__lindgruen__reklamationen_lesen",
+      "mcp__lindgruen__postfach_lesen"
+    ],
+    "ask": [
+      "mcp__lindgruen__reklamation_eintragen"
+    ],
+    "deny": [
+      "Read(../vertrieb/**)",
+      "Read(../marketing/**)",
+      "Read(../personal/**)",
+      "Read(../daten/**)",
+      "Read(../mcp/**)",
+      "Edit(../vertrieb/**)",
+      "Edit(../marketing/**)",
+      "Edit(../personal/**)",
+      "Edit(../daten/**)",
+      "Edit(../mcp/**)",
+      "Edit(.mcp.json)",
+      "Edit(.claude/**)",
+      "mcp__lindgruen__mail_senden",
+      "mcp__lindgruen__veroeffentlichen",
+      "Bash",
+      "WebFetch"
+    ]
+  }
+}</pre></section>
+    <section class="karte"><h3 style="margin-top:0">Was neu ist</h3><ul>
+      <li><code>postfach_lesen</code> – neues Werkzeug im Server. Es liest nur <code>teams/qm/postfach/</code>. Das Team kommt aus <code>LINDGRUEN_TEAM</code>, es gibt <b>keinen Parameter</b> <code>team</code>.</li>
+      <li><code>Read(../vertrieb/**)</code> usw. – fremde Teamordner sind gesperrt, ohne Nachfrage.</li>
+      <li><code>Read(../daten/**)</code> – den gemeinsamen Datenordner liest nur der Server, nicht der Agent.</li>
+      <li><code>Edit(.mcp.json)</code>, <code>Edit(.claude/**)</code> – der Agent stellt weder sein Team noch seine Rechte um.</li>
+      <li>Nicht <code>Edit(../**)</code> schreiben: Das sperrt auch den eigenen Ordner.</li>
+      <li>Vertrieb spiegelbildlich: <code>../qm/**</code> statt <code>../vertrieb/**</code>.</li>
+    </ul>
+    <p class="leise">Fertige Dateien und Anleitung: Tag 08, Lösung extra <code>loesung-extra/postfach-schutz/</code> (<a href="https://github.com/THEORIGINALBITTER/ki-automation-tag08-student/tree/main/lindgruen-tag08/loesung-extra/postfach-schutz">GitHub</a>). Das ist ein Übungsschutz. Im echten Betrieb trennt das Mailsystem die Postfächer, mit eigenem Zugang je Team.</p></section>
+  </div>
+
   <h3>Die vier Teams im Vergleich</h3>
   <div class="rahmen" style="overflow-x:auto"><table>
     <tr><th>Team</th><th>allow</th><th>ask</th><th>deny</th></tr>
