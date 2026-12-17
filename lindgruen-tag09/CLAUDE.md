@@ -22,6 +22,7 @@ In Claude Code ist **diese Sitzung der Chef**. Die Helfer sind Subagents aus `.c
 | `berichte/` | Wochenbericht (Entwurf, wird nicht gesendet) |
 | `protokoll/` | Protokolle der Läufe, `stille-post-beispiel.md` (Folie 25) |
 | `schwarm/` | Schwarm Bewertungen: `stapel-1..3.json`, `auswertung-herbst.md`, `protokoll.md` |
+| `loesung-extra/postfach-schutz/` | Lösung extra: jedes Team liest nur sein eigenes Postfach (`postfach_lesen`, Sperren in `settings.json`) – Folie, `LIESMICH.md`, Dateien zum Kopieren in `teams/` |
 | `abteilungen/` | Plus-Übung je Gruppe (Vertrieb, Marketing, Personal, QM): Ablaufbild, Chef-Auftrag, Protokoll, Kosten- und Fehlerprotokoll |
 | **Vom Vortag (Tag 08, aktiv)** | |
 | `postfach/`, `uebergabe/`, `entwuerfe/`, `pruefung/` | Kundenservice-Fall Raddatz: Mail, Übergabe-JSON, Entwürfe, Prüfer-JSON |
