@@ -1,0 +1,57 @@
+{
+  "hinweis": "Startordner: Dein Team von gestern liegt aktiv im Ordner (Agenten und Skill in .claude/, postfach/, uebergabe/, entwuerfe/, pruefung/, team-steckbrief/, teams/). Dazu Daten KW 51, Bewertungen, Feldliste, Muster-Chef-Auftrag und Vorlagen. Den Chef, die neuen Helfer, Antworten, Bericht, Protokoll, Schwarm und die Gruppenordner baust du heute darauf auf – am Abend sieht dein Ordner aus wie die Lösung.",
+  "bauen": [
+    {
+      "pfad": ".claude/agents/service-zahlen.md",
+      "wann": "Basis-Übung (Folie 27): Helfer 1"
+    },
+    {
+      "pfad": ".claude/agents/vertriebs-zahlen.md",
+      "wann": "Basis-Übung (Folie 27): Helfer 2"
+    },
+    {
+      "pfad": ".claude/skills/bericht-chef/",
+      "wann": "Basis-Übung (Folie 27): der Chef-Auftrag als Ablauf"
+    },
+    {
+      "pfad": "antworten/",
+      "wann": "Basis-Übung: JSON-Antworten der Helfer"
+    },
+    {
+      "pfad": "berichte/",
+      "wann": "Basis-Übung: Wochenbericht KW 51 (Entwurf)"
+    },
+    {
+      "pfad": "protokoll/wochenbericht-kw51.md",
+      "wann": "Basis-Übung: Protokoll des Chefs"
+    },
+    {
+      "pfad": ".claude/agents/bewertungs-helfer.md",
+      "wann": "Plus-Übung (Folie 28): ein Schritt als Schwarm, Beispiel Folie 8"
+    },
+    {
+      "pfad": ".claude/skills/schwarm-bewertungen/",
+      "wann": "Plus-Übung (Folie 28): Schwarm verteilen und zusammenführen"
+    },
+    {
+      "pfad": "schwarm/",
+      "wann": "Plus-Übung: Antworten der drei Helfer, Auswertung, Protokoll"
+    },
+    {
+      "pfad": "abteilungen/vertrieb/",
+      "wann": "Plus-Übung (Folie 28), Gruppe Vertrieb"
+    },
+    {
+      "pfad": "abteilungen/marketing/",
+      "wann": "Plus-Übung (Folie 28), Gruppe Marketing"
+    },
+    {
+      "pfad": "abteilungen/personal/",
+      "wann": "Plus-Übung (Folie 28), Gruppe Personal"
+    },
+    {
+      "pfad": "abteilungen/qm/",
+      "wann": "Plus-Übung (Folie 28), Gruppe QM"
+    }
+  ]
+}

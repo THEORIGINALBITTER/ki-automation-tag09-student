@@ -1,0 +1,30 @@
+{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "mcp__lindgruen__reklamationen_lesen",
+      "mcp__lindgruen__postfach_lesen"
+    ],
+    "ask": [
+      "mcp__lindgruen__reklamation_eintragen"
+    ],
+    "deny": [
+      "Read(../vertrieb/**)",
+      "Read(../marketing/**)",
+      "Read(../personal/**)",
+      "Read(../daten/**)",
+      "Read(../mcp/**)",
+      "Edit(../vertrieb/**)",
+      "Edit(../marketing/**)",
+      "Edit(../personal/**)",
+      "Edit(../daten/**)",
+      "Edit(../mcp/**)",
+      "Edit(.mcp.json)",
+      "Edit(.claude/**)",
+      "mcp__lindgruen__mail_senden",
+      "mcp__lindgruen__veroeffentlichen",
+      "Bash",
+      "WebFetch"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "vortag": "08",
+  "quelle": "projekttage/tag08/lindgruen-tag08",
+  "dateien": [
+    ".claude/agents/antwort-agent.md",
+    ".claude/agents/eingangs-agent.md",
+    ".claude/agents/pruef-agent.md",
+    ".claude/skills/macher-pruefer/SKILL.md",
+    "entwuerfe/raddatz-runde1.txt",
+    "entwuerfe/raddatz-runde2.txt",
+    "feldliste-uebergabe.md",
+    "postfach/raddatz.txt",
+    "protokoll/raddatz-beispiel.md",
+    "protokoll/testlauf-vorlage.md",
+    "pruefliste.md",
+    "pruefung/raddatz-runde1.json",
+    "pruefung/raddatz-runde2.json",
+    "team-steckbrief/beispiel-kundenservice.md",
+    "team-steckbrief/marketing.md",
+    "team-steckbrief/personal.md",
+    "team-steckbrief/qm.md",
+    "team-steckbrief/vertrieb.md",
+    "team-steckbrief/vorlage.md",
+    "teams/LIESMICH.md",
+    "teams/daten/anfragen.json",
+    "teams/daten/bewertungen.json",
+    "teams/daten/reklamationen.json",
+    "teams/daten/stellen.json",
+    "teams/marketing/.claude/agents/marketing-agent.md",
+    "teams/marketing/.claude/settings.json",
+    "teams/marketing/.mcp.json",
+    "teams/marketing/CLAUDE.md",
+    "teams/mcp/lindgruen_mcp.py",
+    "teams/personal/.claude/agents/personal-agent.md",
+    "teams/personal/.claude/settings.json",
+    "teams/personal/.mcp.json",
+    "teams/personal/CLAUDE.md",
+    "teams/qm/.claude/agents/qm-agent.md",
+    "teams/qm/.claude/settings.json",
+    "teams/qm/.mcp.json",
+    "teams/qm/CLAUDE.md",
+    "teams/vertrieb/.claude/agents/vertrieb-agent.md",
+    "teams/vertrieb/.claude/settings.json",
+    "teams/vertrieb/.mcp.json",
+    "teams/vertrieb/CLAUDE.md",
+    "uebergabe/raddatz.json"
+  ],
+  "vortag_titel": "Multi-Agent-Systeme · Tag 08",
+  "ansichten": [
+    {
+      "id": "rollen",
+      "titel": "Rollen und Rechte",
+      "datei": "dashboard/vom-vortag/30-rollen-und-rechte.html"
+    },
+    {
+      "id": "pruefschleife",
+      "titel": "Schleifen (Loops)",
+      "datei": "dashboard/vom-vortag/40-pruefschleife.html"
+    },
+    {
+      "id": "mcp",
+      "titel": "MCP und Teams",
+      "datei": "dashboard/vom-vortag/45-mcp.html"
+    }
+  ]
+}

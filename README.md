@@ -9,6 +9,6 @@ Material, Regeln und die Ergebnisse von gestern (`vom-vortag/`) liegen bereit. *
 Agenten, Skill, Übergaben, Team-Ordner. Im Dashboard unter „Ordnersystem“ stehen sie als „fehlt noch“, jeweils mit Anleitung.
 Nach jedem Schritt das Dashboard neu bauen: Dann wird aus „fehlt noch“ „gebaut“.
 
-**Lösung:** kommt am Ende des Tages. Bau erst selbst – dafür ist der Tag da.
+**Lösung:** [zip/ki-automation-tag09-loesung.zip](zip/ki-automation-tag09-loesung.zip) oder Ordner `loesung/lindgruen-tag09` – so sieht dein Ordner am Abend aus. Vergleiche mit deinem Ergebnis.
 
 Alle Firmen, Personen und Daten sind erfunden (Lindgrün Haustechnik GmbH, fiktiv).

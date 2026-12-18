@@ -1,0 +1,74 @@
+<section class="ansicht" id="kosten" data-titel="Kosten und Kontrolle" data-legende="agent regel datei mensch" data-verlinken hidden>
+  <h2>Token <em>vervielfachen</em> sich</h2>
+  <p>Jeder Agent liest in jeder Runde seinen Kontext. Schätze die Kosten, bevor dein Team startet. Faustformel aus Folie 22: <b>Agenten × Runden × Kontext je Runde</b>.</p>
+
+  <div class="karte kr-rechner">
+    <h3 style="margin-top:0">Rechner</h3>
+    <div class="kr-felder">
+      <label>Agenten (Chef mitgezählt)<input type="number" id="kr-agenten" min="1" max="20" value="3"></label>
+      <label>Runden<input type="number" id="kr-runden" min="1" max="10" value="2"></label>
+      <label>Kontext je Runde (Token, angenommen)<input type="number" id="kr-kontext" min="1000" step="1000" value="10000"></label>
+    </div>
+    <p class="kr-ergebnis"><span id="kr-formel">3 × 2 × 10.000</span> = <b id="kr-summe">60.000</b> Token</p>
+    <p class="leise">In Wirklichkeit wächst der Kontext mit jeder Runde – es wird also eher mehr. Preise je Token stehen beim Anbieter und ändern sich. Trag deine Schätzung in vorlagen/kosten-fehler-protokoll.md ein.</p>
+    <p class="nur-bildschirm" style="margin-top:8px">
+      <button type="button" onclick="krSetzen(1,1)">Ein Agent</button>
+      <button type="button" onclick="krSetzen(3,2)">Chef und 2 Helfer</button>
+      <button type="button" onclick="krSetzen(5,3)">Chef und Schwarm aus 4</button>
+    </p>
+  </div>
+
+  <table style="margin-top:18px">
+    <tr><th>Aufbau</th><th>Agenten × Runden</th><th>Kontext je Runde</th><th>Token gesamt</th></tr>
+    <tr><td>Ein Agent</td><td>1 × 1</td><td>10.000</td><td>10.000</td></tr>
+    <tr><td>Chef und 2 Helfer</td><td>3 × 2</td><td>10.000</td><td>60.000</td></tr>
+    <tr><td>Chef und Schwarm aus 4</td><td>5 × 3</td><td>10.000</td><td>150.000</td></tr>
+  </table>
+  <p class="leise">Laufzeit genauso schätzen: Wer wartet auf wen? Im Schwarm arbeiten die Helfer gleichzeitig, der Chef wartet auf den langsamsten.</p>
+
+  <h2 style="margin-top:40px">Typische <em>Fehler</em></h2>
+  <div class="raster">
+    <div class="karte"><h3 style="margin-top:0">Endlosschleife</h3><p>Zwei Agenten schieben sich die Aufgabe immer wieder zu.</p><p class="leise">Hält auf: Rundenzähler</p></div>
+    <div class="karte"><h3 style="margin-top:0">Stiller Fehler</h3><p>Ein Helfer liefert nichts oder Unsinn, und keiner merkt es.</p><p class="leise">Hält auf: Feldliste prüfen, einmal nachfragen, dann anhalten</p></div>
+    <div class="karte"><h3 style="margin-top:0">Stille Post</h3><p>Bei jeder Übergabe geht eine Angabe verloren oder wird verändert.</p><p class="leise">Hält auf: Protokoll mit Zahlen-Abgleich</p></div>
+    <div class="karte"><h3 style="margin-top:0">Doppelte Arbeit</h3><p>Zwei Helfer erledigen dasselbe, die Kosten verdoppeln sich.</p><p class="leise">Hält auf: klare Zuteilung im Chef-Auftrag (Wer macht was)</p></div>
+  </div>
+
+  <h2 style="margin-top:40px">Drei <em>Regeln</em> halten das Team im Rahmen</h2>
+  <div class="schaubild">
+    <div class="kasten art-regel weiter"><span class="marke">Regel</span><h3>Rundenzähler</h3><code>chef-auftrag-kw51.md</code><p>Höchstens zwei Runden je Helfer, dann anhalten.</p></div>
+    <div class="kasten art-datei weiter"><span class="marke">Datei</span><h3>Protokoll</h3><code>protokoll/wochenbericht-kw51.md</code><p>Stimmt jede Übergabe? Zahl für Zahl.</p></div>
+    <div class="kasten art-mensch"><span class="marke">Du</span><h3>Freigabe</h3><code>berichte/wochenbericht-kw51.md</code><p>Erst wenn alles stimmt.</p></div>
+  </div>
+
+  <h3 style="margin-top:28px">Drei Fälle aus Folie 24</h3>
+  <table>
+    <tr><th>Fall</th><th>Rundenzähler</th><th>Protokoll</th><th>Ergebnis</th></tr>
+    <tr><td>Wochenbericht KW 51</td><td>eine Runde je Helfer – ok</td><td>Aufträge 8 = 8, Reklamationen 2 = 2 – ok</td><td>Du gibst frei.</td></tr>
+    <tr><td>Angebot im Kreis</td><td>Prüfer: „Förderhinweis fehlt“ – immer wieder</td><td>–</td><td>Nach drei Runden hält der Chef an und fragt dich.</td></tr>
+    <tr><td>Stille Post</td><td>eine Runde – ok</td><td>Helfer meldet 2, Bericht sagt 0</td><td>Zurück an den Chef, erst korrigieren.</td></tr>
+  </table>
+  <p class="leise">Beispiel zum Nachlesen: protokoll/stille-post-beispiel.md. Nachvollziehen können, wer was wann getan hat, was es gekostet hat und wo ein Fehler entstand – das heißt Observability.</p>
+
+  <style>
+    .kr-rechner{margin-top:18px}
+    .kr-felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px}
+    .kr-felder label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--leise)}
+    .kr-felder input{font:inherit;font-size:18px;padding:6px 10px;border:1px solid var(--linie);border-radius:8px;background:var(--bg);color:var(--ink)}
+    .kr-ergebnis{font-size:22px;margin-top:14px}.kr-ergebnis b{color:var(--akzent)}
+  </style>
+  <script>
+    (() => {
+      const f = n => n.toLocaleString('de-DE');
+      const ids = ['kr-agenten', 'kr-runden', 'kr-kontext'];
+      function rechnen() {
+        const [a, r, k] = ids.map(i => Math.max(0, parseInt(document.getElementById(i).value, 10) || 0));
+        document.getElementById('kr-formel').textContent = `${a} × ${r} × ${f(k)}`;
+        document.getElementById('kr-summe').textContent = f(a * r * k);
+      }
+      ids.forEach(i => document.getElementById(i).addEventListener('input', rechnen));
+      window.krSetzen = (a, r) => { document.getElementById('kr-agenten').value = a; document.getElementById('kr-runden').value = r; document.getElementById('kr-kontext').value = 10000; rechnen(); };
+      rechnen();
+    })();
+  </script>
+</section>

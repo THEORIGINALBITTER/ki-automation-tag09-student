@@ -1,0 +1,65 @@
+<section class="ansicht" data-in="gelernt" data-verlinken data-legende="mensch agent skill datei regel" hidden>
+  <h2>Das <em>Gesamtbild</em>: Wie alles ineinandergreift</h2>
+  <p>Heute hast du deinem Team einen Chef gegeben. Oben läuft der Wochenbericht, in der Mitte der Schwarm, unten stehen die Regeln. Klick auf einen Pfad: Das Ordnersystem zeigt die Datei.</p>
+
+  <h3 class="gb-ebene"><span>1</span> Chef mit Helfern – der Wochenbericht KW 51</h3>
+  <p class="leise">Gesteuert vom Skill .claude/skills/bericht-chef/SKILL.md · Aufruf: <code>/bericht-chef 51</code></p>
+  <div class="schaubild gb-reihe">
+    <div class="kasten art-mensch weiter"><span class="marke">Du</span><h3>Auftrag</h3><code>chef-auftrag-kw51.md</code><p>Sechs Bausteine.</p></div>
+    <div class="kasten art-skill weiter"><span class="marke">Skill</span><h3>Chef</h3><code>.claude/skills/bericht-chef/SKILL.md</code><p>Deine Sitzung verteilt gleichzeitig.</p></div>
+    <div class="kasten art-agent weiter"><span class="marke">Agent</span><h3>Service-Zahlen</h3><code>.claude/agents/service-zahlen.md</code><p>Liest daten/service-kw51.json.</p></div>
+    <div class="kasten art-agent"><span class="marke">Agent</span><h3>Vertriebs-Zahlen</h3><code>.claude/agents/vertriebs-zahlen.md</code><p>Liest daten/vertrieb-kw51.json.</p></div>
+  </div>
+  <p class="gb-weiter" aria-hidden="true">↓ weiter</p>
+  <div class="schaubild gb-reihe">
+    <div class="kasten art-datei weiter"><span class="marke">Datei</span><h3>Antworten</h3><code>antworten/service-kw51.json</code><p>JSON nach Feldliste, null statt schätzen.</p></div>
+    <div class="kasten art-datei weiter"><span class="marke">Datei</span><h3>Bericht</h3><code>berichte/wochenbericht-kw51.md</code><p>Höchstens sechs Zeilen, je Zahl die Quelle.</p></div>
+    <div class="kasten art-datei weiter"><span class="marke">Datei</span><h3>Protokoll</h3><code>protokoll/wochenbericht-kw51.md</code><p>Jede Übergabe, Zahlen-Abgleich.</p></div>
+    <div class="kasten art-mensch"><span class="marke">Du</span><h3>Freigabe</h3><p>Der Chef hält an. Gesendet wird nichts.</p></div>
+  </div>
+
+  <h3 class="gb-ebene"><span>2</span> Schwarm – 30 Bewertungen in drei Stapeln</h3>
+  <p class="leise">Gesteuert vom Skill .claude/skills/schwarm-bewertungen/SKILL.md</p>
+  <div class="schaubild gb-reihe">
+    <div class="kasten art-datei weiter"><span class="marke">Datei</span><h3>Bewertungen</h3><code>daten/bewertungen-herbst.json</code><p>30 Stück, erfunden.</p></div>
+    <div class="kasten art-agent weiter"><span class="marke">Agent</span><h3>3 × gleicher Helfer</h3><code>.claude/agents/bewertungs-helfer.md</code><p>Gleichzeitig, je 10.</p></div>
+    <div class="kasten art-datei weiter"><span class="marke">Datei</span><h3>Stapel-Antworten</h3><code>schwarm/stapel-1.json</code><p>Gleiche Feldliste, gleiche Wörter.</p></div>
+    <div class="kasten art-datei weiter"><span class="marke">Datei</span><h3>Auswertung</h3><code>schwarm/auswertung-herbst.md</code><p>14 von 30 loben, 9 von 30 Rückruf.</p></div>
+    <div class="kasten art-mensch"><span class="marke">Du</span><h3>Stichproben</h3><p>Zwei, drei Bewertungen selbst lesen.</p></div>
+  </div>
+
+  <h3 class="gb-ebene"><span>3</span> Die Regeln – daran halten sich alle</h3>
+  <div class="raster gb-regeln">
+    <div class="kasten art-regel"><span class="marke">Regel</span><h3>Projekt-Regeln</h3><code>CLAUDE.md</code><p>Nichts schätzen, nichts senden ohne Ja.</p></div>
+    <div class="kasten art-regel"><span class="marke">Regel</span><h3>Feldliste</h3><code>feldliste-helfer.md</code><p>Gleiche Felder für alle Helfer.</p></div>
+    <div class="kasten art-regel"><span class="marke">Regel</span><h3>Chef-Auftrag</h3><code>vorlagen/chef-auftrag.md</code><p>Ziel, Wer, Übergabe, Freigabe, Abbruch, Protokoll.</p></div>
+    <div class="kasten art-datei"><span class="marke">Datei</span><h3>Kosten und Fehler</h3><code>vorlagen/kosten-fehler-protokoll.md</code><p>Agenten × Runden × Kontext.</p></div>
+    <div class="kasten art-datei"><span class="marke">Datei</span><h3>Ablaufbild</h3><code>vorlagen/ablaufbild.md</code><p>Zuerst das Bild, dann der Auftrag.</p></div>
+  </div>
+
+  <div class="paar gb-greift">
+    <div class="karte"><h3 style="margin-top:0">Was greift wie?</h3>
+      <ul>
+        <li>Das <b>Muster</b> folgt aus der Aufgabe: Kette, Chef mit Helfern, Schwarm, Gegenprüfung.</li>
+        <li>Der <b>Skill</b> macht deine Sitzung zum Chef. Die <b>Helfer</b> sind Subagents mit einer Aufgabe.</li>
+        <li>Helfer reden nicht miteinander: Sie antworten dem Chef als <b>JSON nach Feldliste</b>.</li>
+        <li><b>Rundenzähler</b> und <b>Protokoll</b> fangen Fehler ab, bevor sie teuer werden.</li>
+        <li>Am Ende entscheidest <b>du</b>.</li>
+      </ul></div>
+    <div class="karte"><h3 style="margin-top:0">Von gestern zu heute</h3>
+      <ol>
+        <li>Tag 08: ein Team aus Eingang, Macher, Prüfer – läuft weiter als Kette: .claude/skills/macher-pruefer/SKILL.md</li>
+        <li>Heute: ein Chef verteilt und führt zusammen – .claude/skills/bericht-chef/SKILL.md</li>
+        <li>Freitag: euer fertiges Agenten-Team im Projekttag</li>
+      </ol></div>
+  </div>
+
+  <style>
+    .gb-ebene{display:flex;align-items:center;gap:10px;margin-top:40px}
+    .gb-ebene>span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--akzent);color:var(--aufakzent);font-size:16px;flex:none}
+    .gb-reihe{margin-top:14px}
+    .gb-weiter{text-align:right;color:var(--akzent);font-weight:600;margin:6px 4% 0 0}
+    .gb-regeln{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+    .gb-greift{margin-top:32px}.gb-greift li{margin:6px 0}.gb-greift ul,.gb-greift ol{padding-left:1.2em;margin:8px 0 0}
+  </style>
+</section>

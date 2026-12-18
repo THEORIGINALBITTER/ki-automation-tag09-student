@@ -1,0 +1,69 @@
+<section class="ansicht" id="orchestrierung" data-titel="Orchestrierung und Schwarm" data-verlinken data-legende="mensch agent skill datei" hidden>
+  <h2><em>Orchestrierung</em> und Schwarm mit den Dateien</h2>
+  <p>Zwei Muster, ein Prinzip: Deine Sitzung ist der Chef. Ein Skill sagt ihr, an wen sie verteilt, was sie sammelt und wo sie anhält. Die Helfer sind Subagents aus <code>.claude/agents/</code> und antworten nur dem Chef. Klick auf einen Pfad: Das Ordnersystem zeigt die Datei.</p>
+  <p class="or-bau"><b>Baust du</b> heißt: Im Startordner fehlt die Datei noch. Du legst sie in der genannten Übung selbst an (Anleitung im Tab „Praxis“ und im Ordnersystem unter „So legst du das an“).</p>
+
+  <h3 class="or-ebene"><span>1</span> Chef mit Helfern: der Wochenbericht KW 51</h3>
+  <p class="leise">Basis-Übung, Folie 27 · Aufruf in Claude Code: <code>/bericht-chef 51</code> · verschiedene Helfer, je eine Teilaufgabe</p>
+  <div class="or-chef">
+    <div class="kasten art-mensch or-a"><span class="marke">Du</span><h3>Auftrag</h3><code>chef-auftrag-kw51.md</code><p>Sechs Bausteine: Ziel, Wer, Übergabe, Freigabe, Abbruch, Protokoll.</p></div>
+    <div class="kasten art-skill or-b"><span class="marke">Skill</span><h3>Chef</h3><code>.claude/skills/bericht-chef/SKILL.md</code><p>Deine Sitzung verteilt an beide Helfer gleichzeitig.</p><p class="or-baust">Baust du · Folie 27</p></div>
+    <div class="kasten art-agent or-c1"><span class="marke">Agent</span><h3>Service-Zahlen</h3><code>.claude/agents/service-zahlen.md</code><p>Liest daten/service-kw51.json.</p><p class="or-baust">Baust du · Folie 27, Helfer 1</p></div>
+    <div class="kasten art-agent or-c2"><span class="marke">Agent</span><h3>Vertriebs-Zahlen</h3><code>.claude/agents/vertriebs-zahlen.md</code><p>Liest daten/vertrieb-kw51.json.</p><p class="or-baust">Baust du · Folie 27, Helfer 2</p></div>
+    <div class="kasten art-datei or-d1"><span class="marke">Datei</span><h3>Antwort Service</h3><code>antworten/service-kw51.json</code><p>JSON nach Feldliste, null statt schätzen.</p></div>
+    <div class="kasten art-datei or-d2"><span class="marke">Datei</span><h3>Antwort Vertrieb</h3><code>antworten/vertrieb-kw51.json</code><p>JSON nach Feldliste.</p></div>
+    <div class="kasten art-datei or-e"><span class="marke">Datei</span><h3>Bericht</h3><code>berichte/wochenbericht-kw51.md</code><p>Höchstens sechs Zeilen, je Zahl die Quelle.</p></div>
+    <div class="kasten art-datei or-f"><span class="marke">Datei</span><h3>Protokoll</h3><code>protokoll/wochenbericht-kw51.md</code><p>Jede Übergabe, Abgleich Helfer ↔ Bericht.</p></div>
+    <div class="kasten art-mensch or-g"><span class="marke">Du</span><h3>Freigabe</h3><p>Der Chef hält an. Gesendet wird nichts.</p></div>
+  </div>
+  <ol class="or-schritte">
+    <li><b>Lesen:</b> Auftrag und <code>feldliste-helfer.md</code>. Fehlt ein Baustein, hält der Chef an und fragt.</li>
+    <li><b>Verteilen:</b> beide Helfer gleichzeitig, je Übergabe eine Zeile ins Protokoll.</li>
+    <li><b>Sammeln:</b> Antworten in <code>antworten/</code>. Fehlt etwas: einmal nachfragen, höchstens zwei Runden je Helfer.</li>
+    <li><b>Zusammenführen:</b> Bericht mit Quelle je Zahl, Abgleich im Protokoll (gegen Stille Post).</li>
+    <li><b>Anhalten:</b> Du gibst frei.</li>
+  </ol>
+
+  <h3 class="or-ebene"><span>2</span> Schwarm: 30 Bewertungen in drei Stapeln</h3>
+  <p class="leise">Plus-Übung, Folie 28 (Beispiel Folie 8) · gesteuert von <code>.claude/skills/schwarm-bewertungen/SKILL.md</code> · viele gleiche Helfer gleichzeitig</p>
+  <div class="or-schwarm">
+    <div class="kasten art-datei or-s1"><span class="marke">Datei</span><h3>Bewertungen</h3><code>daten/bewertungen-herbst.json</code><p>30 Stück, erfunden.</p></div>
+    <div class="kasten art-skill or-s2"><span class="marke">Skill</span><h3>Chef teilt</h3><code>.claude/skills/schwarm-bewertungen/SKILL.md</code><p>Drei Stapel: 1–10, 11–20, 21–30.</p><p class="or-baust">Baust du · Folie 28</p></div>
+    <div class="kasten art-agent or-h1"><span class="marke">Agent</span><h3>Helfer · Stapel 1</h3><code>.claude/agents/bewertungs-helfer.md</code><p>Bewertungen 1–10.</p><p class="or-baust">Baust du · Folie 28 (eine Datei für alle drei)</p></div>
+    <div class="kasten art-agent or-h2"><span class="marke">Agent</span><h3>Helfer · Stapel 2</h3><p>Derselbe Helfer, Bewertungen 11–20.</p></div>
+    <div class="kasten art-agent or-h3"><span class="marke">Agent</span><h3>Helfer · Stapel 3</h3><p>Derselbe Helfer, Bewertungen 21–30.</p></div>
+    <div class="kasten art-datei or-j1"><span class="marke">Datei</span><h3>Antwort 1</h3><code>schwarm/stapel-1.json</code></div>
+    <div class="kasten art-datei or-j2"><span class="marke">Datei</span><h3>Antwort 2</h3><code>schwarm/stapel-2.json</code></div>
+    <div class="kasten art-datei or-j3"><span class="marke">Datei</span><h3>Antwort 3</h3><code>schwarm/stapel-3.json</code></div>
+    <div class="kasten art-datei or-k"><span class="marke">Datei</span><h3>Auswertung</h3><code>schwarm/auswertung-herbst.md</code><p>Themen addiert, je „x von 30“.</p><p class="leise">Protokoll: <code>schwarm/protokoll.md</code></p></div>
+    <div class="kasten art-mensch or-m"><span class="marke">Du</span><h3>Stichproben</h3><p>Zwei, drei Bewertungen selbst lesen, dann freigeben.</p></div>
+  </div>
+
+  <h3>Chef mit Helfern oder Schwarm?</h3>
+  <table>
+    <tr><th></th><th>Chef mit Helfern</th><th>Schwarm</th></tr>
+    <tr><td>Helfer</td><td>verschieden: je eine eigene Datei</td><td>gleich: eine Datei, mehrmals gestartet</td></tr>
+    <tr><td>Aufgabe</td><td>verschiedene Teilaufgaben, ein Ergebnis</td><td>dieselbe Aufgabe, viele Stücke</td></tr>
+    <tr><td>Damit es zusammenpasst</td><td>Feldliste je Antwort</td><td>gleiche Feldliste, gleiche Wörter für alle</td></tr>
+    <tr><td>Runden</td><td>höchstens zwei je Helfer</td><td>höchstens zwei</td></tr>
+    <tr><td>Am Ende</td><td>du gibst den Bericht frei</td><td>du prüfst Stichproben und gibst frei</td></tr>
+    <tr><td>Übung</td><td>Basis, Folie 27</td><td>Plus, Folie 28</td></tr>
+  </table>
+
+  <style>
+    .or-bau{border-left:3px solid var(--akzent);padding:6px 12px;margin-top:12px}
+    .or-ebene{display:flex;align-items:center;gap:10px;margin-top:36px}
+    .or-ebene>span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--akzent);color:var(--aufakzent);font-size:16px;flex:none}
+    .or-baust{font-size:13px;color:var(--akzent);font-weight:600;border-top:1px dashed var(--linie);padding-top:6px}
+    .or-chef,.or-schwarm{display:grid;gap:14px 34px;margin-top:16px;align-items:stretch}
+    .or-chef{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"a b c1 d1 e" "a b c2 d2 f" ". . . . g"}
+    .or-a{grid-area:a}.or-b{grid-area:b}.or-c1{grid-area:c1}.or-c2{grid-area:c2}.or-d1{grid-area:d1}.or-d2{grid-area:d2}.or-e{grid-area:e}.or-f{grid-area:f}.or-g{grid-area:g}
+    .or-schwarm{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-areas:"s1 . . . ." "s2 h1 j1 k m" "s2 h2 j2 k m" "s2 h3 j3 k m"}
+    .or-s1{grid-area:s1}.or-s2{grid-area:s2}.or-h1{grid-area:h1}.or-h2{grid-area:h2}.or-h3{grid-area:h3}.or-j1{grid-area:j1}.or-j2{grid-area:j2}.or-j3{grid-area:j3}.or-k{grid-area:k}.or-m{grid-area:m}
+    .or-chef .kasten::before,.or-schwarm .kasten::before{content:"";position:absolute;left:-30px;top:50%;width:24px;border-top:2px solid var(--akzent)}
+    .or-a::before,.or-s1::before,.or-g::before,.or-f::before,.or-s2::before{display:none}
+    .or-s2::after,.or-g::after{content:"↓";position:absolute;top:-8px;left:50%;translate:-50% -50%;color:var(--akzent);font-weight:600;font-size:20px}
+    .or-schritte{margin-top:16px;padding-left:1.3em}.or-schritte li{margin:5px 0}
+    @media(max-width:1000px){.or-chef,.or-schwarm{grid-template-columns:minmax(0,1fr);grid-template-areas:none;max-width:560px}.or-chef>*,.or-schwarm>*{grid-area:auto!important}.or-chef .kasten::before,.or-schwarm .kasten::before,.or-s2::after,.or-g::after{display:none}}
+  </style>
+</section>

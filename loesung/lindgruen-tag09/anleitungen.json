@@ -1,0 +1,57 @@
+{
+  "antworten/service-kw51.json": {
+    "titel": "Diese Datei erzeugt der Helfer Service-Zahlen",
+    "schritte": [
+      "Nicht von Hand schreiben: Der Chef (deine Sitzung) gibt dem Subagent <code>service-zahlen</code> die Datei <code>daten/service-kw51.json</code>.",
+      "Der Helfer zählt nach <code>feldliste-helfer.md</code> und antwortet nur mit JSON. Der Chef speichert es hier.",
+      "Prüf selbst: Stimmen 8 Aufträge, 6 erledigt, S-5104 verschoben, 2 Reklamationen?"
+    ],
+    "sag": "Starte /bericht-chef 51."
+  },
+  "antworten/vertrieb-kw51.json": {
+    "titel": "Diese Datei erzeugt der Helfer Vertriebs-Zahlen",
+    "schritte": [
+      "Der Chef gibt dem Subagent <code>vertriebs-zahlen</code> die Datei <code>daten/vertrieb-kw51.json</code> – gleichzeitig mit dem Service-Helfer.",
+      "Bei A-2203 fehlt die Wohnfläche (<code>null</code>). Der Helfer schätzt sie nicht, sondern meldet sie in <code>angaben_fehlen</code>."
+    ],
+    "sag": "Starte /bericht-chef 51."
+  },
+  "berichte/wochenbericht-kw51.md": {
+    "titel": "Diesen Bericht schreibt der Chef – du gibst frei",
+    "schritte": [
+      "Der Chef führt die beiden Antworten zusammen: höchstens sechs Zeilen, jede Zahl mit Quelle.",
+      "Was <code>null</code> war, steht als „Zu klären“ im Bericht.",
+      "Der Chef hält an und fragt dich. Gesendet wird nichts."
+    ]
+  },
+  "protokoll/wochenbericht-kw51.md": {
+    "titel": "Dieses Protokoll schreibt der Chef",
+    "schritte": [
+      "Je Übergabe eine Zeile: wer bekam was, wer lieferte was, in welcher Runde (Muster <code>vorlagen/lauf-protokoll.md</code>).",
+      "Unten der Zahlen-Abgleich Helfer ↔ Bericht. So fällt Stille Post auf (Beispiel <code>protokoll/stille-post-beispiel.md</code>)."
+    ]
+  },
+  "schwarm/stapel-1.json": {
+    "titel": "Antwort eines Helfers im Schwarm",
+    "schritte": [
+      "Der Skill <code>schwarm-bewertungen</code> startet dreimal gleichzeitig denselben Subagent <code>bewertungs-helfer</code>: Stapel 1–10, 11–20, 21–30.",
+      "Alle drei antworten mit derselben Feldliste – nur so kann der Chef addieren."
+    ],
+    "sag": "Starte /schwarm-bewertungen."
+  },
+  "schwarm/auswertung-herbst.md": {
+    "titel": "Die Auswertung führt der Chef zusammen",
+    "schritte": [
+      "Der Chef addiert die Themen aus <code>schwarm/stapel-1.json</code> bis <code>stapel-3.json</code>.",
+      "Du prüfst Stichproben: zwei, drei Bewertungen in <code>daten/bewertungen-herbst.json</code> selbst lesen und vergleichen."
+    ]
+  },
+  "abteilungen/qm/ablaufbild.md": {
+    "titel": "Das Ablaufbild eurer Gruppe",
+    "schritte": [
+      "Zuerst das Ablaufbild, dann der Chef-Auftrag (Folie 28).",
+      "Muster wählen, Schritte eintragen, Freigabepunkte markieren, einen Schritt als Schwarm festlegen.",
+      "Vertrieb, Marketing und Personal haben dieselbe Datei in ihrem Ordner."
+    ]
+  }
+}

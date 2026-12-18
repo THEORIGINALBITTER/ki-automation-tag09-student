@@ -1,0 +1,170 @@
+<section class="ansicht" id="praxis" data-titel="Praxis" hidden>
+  <h2><em>Praxis</em>: vier Arbeitsblätter</h2>
+  <p>Für jede Übung ein Arbeitsblatt: Ziel, Ausgangslage, Schritte in Claude Code und Felder zum Ausfüllen. Die Felder kannst du direkt hier beschreiben oder das Blatt ausdrucken.</p>
+  <div class="raster nur-bildschirm">
+    <section class="karte"><h3 style="margin-top:0">Arbeitsblatt 1 · Basis</h3><p>Chef-Agent mit zwei Helfern · 45 Minuten · alle gemeinsam (Folie 27)</p>
+      <p style="margin-top:10px"><button type="button" onclick="praxisSpringen('ab-basis')">Zum Blatt</button> <button type="button" onclick="praxisDrucken('basis')">Drucken / als PDF</button></p>
+      <p class="leise" style="margin-top:8px">Als Datei: <a href="arbeitsblaetter/Tag09-Arbeitsblatt-1-Basis.pdf">Tag09-Arbeitsblatt-1-Basis.pdf</a></p></section>
+    <section class="karte"><h3 style="margin-top:0">Arbeitsblatt 2 · Plus</h3><p>Dein Team bekommt einen Chef · 150 Minuten · Abteilungsgruppe (Folie 28)</p>
+      <p style="margin-top:10px"><button type="button" onclick="praxisSpringen('ab-plus')">Zum Blatt</button> <button type="button" onclick="praxisDrucken('plus')">Drucken / als PDF</button></p>
+      <p class="leise" style="margin-top:8px">Als Datei: <a href="arbeitsblaetter/Tag09-Arbeitsblatt-2-Plus.pdf">Tag09-Arbeitsblatt-2-Plus.pdf</a></p></section>
+    <section class="karte"><h3 style="margin-top:0">Arbeitsblatt 3 · Profi</h3><p>Auslöser, Abbruchregeln und Protokoll · im Plus-Block (Folie 29)</p>
+      <p style="margin-top:10px"><button type="button" onclick="praxisSpringen('ab-profi')">Zum Blatt</button> <button type="button" onclick="praxisDrucken('profi')">Drucken / als PDF</button></p>
+      <p class="leise" style="margin-top:8px">Als Datei: <a href="arbeitsblaetter/Tag09-Arbeitsblatt-3-Profi.pdf">Tag09-Arbeitsblatt-3-Profi.pdf</a></p></section>
+  </div>
+
+  <article class="arbeitsblatt" id="ab-basis" data-verlinken>
+    <header class="ab-kopf"><span>Tag 09 · Orchestrierung und Swarms · Arbeitsblatt 1</span><span>Name: <span class="feld kurz" contenteditable="true"></span></span></header>
+    <h2>Basis · Chef-Agent mit zwei <em>Helfern</em></h2>
+    <p class="leise">45 Minuten · gemeinsam: Die Lehrkraft teilt den Bildschirm, du machst jeden Schritt mit. Nach jedem Schritt: Daumen hoch in Teams.</p>
+
+    <h3>Ziel</h3>
+    <p>Der Chef verteilt den Wochenbericht KW 51 der Lindgrün Haustechnik GmbH (fiktiv) an zwei Helfer, führt die Antworten zusammen, schreibt ein Protokoll und hält an, bis du freigibst.</p>
+
+    <h3>Ausgangslage</h3>
+    <p>Im Ordner: daten/service-kw51.json (8 Aufträge), daten/vertrieb-kw51.json (5 Vorgänge), feldliste-helfer.md und der Muster-Auftrag chef-auftrag-kw51.md mit den sechs Bausteinen (Folie 16).</p>
+
+    <h3>Schritte in Claude Code</h3>
+    <ol class="ab-schritte">
+      <li><span>In Claude (Bereich Code) den Ordner <b>lindgruen-tag09</b> öffnen. Deine Sitzung ist heute der Chef.</span><span class="haken">☐</span></li>
+      <li><span>Helfer 1 anlegen: .claude/agents/service-zahlen.md – zählt Service, antwortet nur mit JSON, <code>tools: Read</code>.</span><span class="haken">☐</span></li>
+      <li><span>Helfer 2 anlegen: .claude/agents/vertriebs-zahlen.md – zählt Vertrieb, schätzt nie.</span><span class="haken">☐</span></li>
+      <li><span>Chef-Auftrag lesen und von Claude prüfen lassen (Folie 17): „Welche Angabe fehlt in chef-auftrag-kw51.md?“</span><span class="haken">☐</span></li>
+      <li><span>Chef-Ablauf als Skill: .claude/skills/bericht-chef/SKILL.md. Starten mit <code>/bericht-chef 51</code>.</span><span class="haken">☐</span></li>
+      <li><span>Der Chef verteilt gleichzeitig → antworten/service-kw51.json und antworten/vertrieb-kw51.json.</span><span class="haken">☐</span></li>
+      <li><span>Der Chef führt zusammen → berichte/wochenbericht-kw51.md und protokoll/wochenbericht-kw51.md.</span><span class="haken">☐</span></li>
+      <li><span>Du vergleichst jede Zahl im Protokoll und entscheidest: freigeben oder zurück. Gesendet wird nichts.</span><span class="haken">☐</span></li>
+    </ol>
+    <p class="leise">In OpenBot geht es genauso (Folie 27): zwei Helfer als Teammates anlegen, deinem Agenten vom Montag den Chef-Auftrag geben.</p>
+
+    <h3>Mein Lauf</h3>
+    <table class="ab-tabelle">
+      <tr><th style="width:26%">Angabe</th><th>Helfer meldet</th><th>Bericht sagt</th><th style="width:12%">gleich?</th></tr>
+      <tr><td>Aufträge</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>Reklamationen</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>Vorgänge</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>Zu klären</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    </table>
+    <div class="ab-zeilen">
+      <p>Runden je Helfer: Service <span class="feld kurz" contenteditable="true"></span> Vertrieb <span class="feld kurz" contenteditable="true"></span></p>
+      <p>Meine Entscheidung: &nbsp;☐ freigegeben &nbsp;☐ zurück an den Chef – weil <span class="feld" contenteditable="true"></span></p>
+    </div>
+
+    <h3>Fertig, wenn …</h3>
+    <p>… Bericht, Protokoll und deine Freigabe vorliegen (Folie 27).</p>
+  </article>
+
+  <article class="arbeitsblatt" id="ab-plus" data-verlinken>
+    <header class="ab-kopf"><span>Tag 09 · Orchestrierung und Swarms · Arbeitsblatt 2</span><span>Abteilung: <span class="feld kurz" contenteditable="true"></span></span></header>
+    <h2>Plus · Dein Team bekommt einen <em>Chef</em></h2>
+    <p class="leise">150 Minuten · Gruppenarbeit in deiner Abteilungsgruppe (dieselbe wie Dienstag und Mittwoch), 3–4 Personen</p>
+
+    <h3>Ziel</h3>
+    <p>Ein Chef-Agent steuert euer Team für eine Abteilungsaufgabe, ein Schritt läuft als Schwarm. Um 15:30 zeigt ihr Ablaufbild, Testlauf und Kosten- und Fehlerprotokoll.</p>
+
+    <h3>Rollen in der Gruppe</h3>
+    <table class="ab-tabelle">
+      <tr><th style="width:42%">Rolle</th><th>Name</th></tr>
+      <tr><td>Chef-Verantwortung (schreibt den Chef-Auftrag)</td><td contenteditable="true"></td></tr>
+      <tr><td>Protokoll (führt das Kosten- und Fehlerprotokoll)</td><td contenteditable="true"></td></tr>
+      <tr><td>Menschliche Prüfung (gibt frei oder schickt zurück)</td><td contenteditable="true"></td></tr>
+      <tr><td>Zeit</td><td contenteditable="true"></td></tr>
+    </table>
+
+    <h3>Ausgangslage</h3>
+    <p>Euer Team vom Mittwoch liegt aktiv im Ordner: euer Steckbrief team-steckbrief/&lt;abteilung&gt;.md und euer Team teams/&lt;abteilung&gt;/ mit Agent, Werkzeugen und Rechten. Dieses Team bekommt heute den Chef. Dazu der Chef-Auftrag aus der Basis als Vorlage. Euer Ordner: abteilungen/&lt;abteilung&gt;/ mit ablaufbild.md, chef-auftrag.md, protokoll.md, kosten-fehler-protokoll.md. Beispiel für den Schwarm: .claude/skills/schwarm-bewertungen/SKILL.md.</p>
+
+    <h3>Schritte</h3>
+    <ol class="ab-schritte">
+      <li><span><b>Ablaufbild:</b> Muster wählen, wer macht was, Übergaben, Freigabepunkte → ablaufbild.md.</span><span class="haken">☐</span></li>
+      <li><span><b>Chef-Auftrag</b> mit sechs Bausteinen → chef-auftrag.md. Von Claude auf Lücken prüfen lassen.</span><span class="haken">☐</span></li>
+      <li><span><b>Kosten schätzen,</b> bevor ihr startet (Tab „Kosten und Kontrolle“) → kosten-fehler-protokoll.md.</span><span class="haken">☐</span></li>
+      <li><span><b>Ein Schritt als Schwarm:</b> drei Teilfragen gleichzeitig, gleiche Feldliste, einer führt zusammen.</span><span class="haken">☐</span></li>
+      <li><span><b>Testlauf</b> mit erfundenen Daten, jede Übergabe ins Protokoll → protokoll.md.</span><span class="haken">☐</span></li>
+      <li><span><b>Fehler eintragen:</b> Welche der vier Fehler sind passiert, welche Regel hat sie gestoppt?</span><span class="haken">☐</span></li>
+    </ol>
+
+    <h3>Unser Ablaufbild in einem Satz</h3>
+    <div class="ab-zeilen"><p><span class="feld lang" contenteditable="true"></span></p></div>
+    <div class="ab-zeilen">
+      <p>Muster: ☐ Kette ☐ Chef mit Helfern ☐ Schwarm ☐ Gegenprüfung</p>
+      <p>Schwarm-Schritt (drei Teilfragen): <span class="feld" contenteditable="true"></span></p>
+      <p>Geschätzte Token: <span class="feld kurz" contenteditable="true"></span> = Agenten × Runden × Kontext</p>
+      <p>Wichtigste Zeile aus dem Fehlerprotokoll: <span class="feld" contenteditable="true"></span></p>
+    </div>
+
+    <h3>Fertig, wenn …</h3>
+    <p>… Testlauf und Kosten- und Fehlerprotokoll vorliegen und ihr es zeigen könnt (Folie 28).</p>
+  </article>
+
+  <article class="arbeitsblatt" id="ab-profi" data-verlinken>
+    <header class="ab-kopf"><span>Tag 09 · Orchestrierung und Swarms · Arbeitsblatt 3</span><span>Name: <span class="feld kurz" contenteditable="true"></span></span></header>
+    <h2>Profi · Auslöser, <em>Abbruchregeln</em> und Protokoll</h2>
+    <p class="leise">Im Plus-Block, allein oder mit einer zweiten Person aus deiner Gruppe</p>
+
+    <h3>Ziel</h3>
+    <p>Das Team startet über einen Auslöser, hält bei Fehlern von selbst an und schreibt jeden Schritt ins Protokoll.</p>
+
+    <h3>Schritte</h3>
+    <ol class="ab-schritte">
+      <li><span><b>Auslöser wählen:</b> Routine nach Zeitplan (z. B. Wochenbericht jeden Freitag) oder bei einem Ereignis (z. B. neue Anfrage). Ein Satz: Was startet den Lauf, was bekommt er als Eingabe?</span><span class="haken">☐</span></li>
+      <li><span><b>Abbruchregeln</b> in die Anweisungen des Chefs: Runden, Zeit, Stopp bei Widerspruch.</span><span class="haken">☐</span></li>
+      <li><span><b>Fehlerfall 1:</b> Ein Helfer schweigt. Hält der Chef nach einer Nachfrage an?</span><span class="haken">☐</span></li>
+      <li><span><b>Fehlerfall 2:</b> Macher und Prüfer drehen sich im Kreis. Stoppt der Rundenzähler?</span><span class="haken">☐</span></li>
+      <li><span>Routine nur zum Testen einmal auslösen und danach wieder anhalten.</span><span class="haken">☐</span></li>
+    </ol>
+    <p class="leise">In Claude Code: Ein geplanter Lauf heißt dort geplante Aufgabe (Zeit-Schleife, kennst du aus dem Tab „Schleifen“ von Tag 08).</p>
+
+    <h3>Meine Regeln</h3>
+    <div class="ab-zeilen">
+      <p>Auslöser: <span class="feld" contenteditable="true"></span></p>
+      <p>Höchstens Runden: <span class="feld kurz" contenteditable="true"></span> · höchstens Zeit: <span class="feld kurz" contenteditable="true"></span></p>
+      <p>Stopp bei Widerspruch heißt: <span class="feld" contenteditable="true"></span></p>
+    </div>
+    <table class="ab-tabelle">
+      <tr><th style="width:26%">Fehlerfall</th><th>Was ist passiert?</th><th style="width:16%">angehalten?</th><th>Protokoll-Zeile</th></tr>
+      <tr><td>Helfer schweigt</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+      <tr><td>Im Kreis</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+    </table>
+
+    <h3>Fertig, wenn …</h3>
+    <p>… beide Fehlerfälle sauber anhalten und im Protokoll stehen (Folie 29).</p>
+  </article>
+
+  <style>
+    .arbeitsblatt{background:var(--flaeche);border-radius:14px;padding:28px 32px;margin-top:40px}
+    .arbeitsblatt>h2{margin:10px 0 6px}.arbeitsblatt>h3{margin-top:26px}.arbeitsblatt>p+p{margin-top:8px}
+    .ab-kopf{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--leise);font-size:14px;border-bottom:1px solid var(--linie);padding-bottom:8px}
+    .ab-schritte{padding-left:1.3em;margin:8px 0 0}.ab-schritte li{margin:8px 0}.ab-schritte li>span:first-child{display:inline}
+    .ab-schritte .haken{float:right;font-size:18px;color:var(--leise);margin-left:12px}
+    .ab-tabelle{margin-top:8px;border:1px solid var(--linie)}.ab-tabelle th,.ab-tabelle td{border:1px solid var(--linie);padding:8px 10px;vertical-align:top}
+    .ab-tabelle td[contenteditable]{min-width:60px;height:46px;background:var(--bg)}
+    .feld{display:inline-block;min-width:16em;border-bottom:1px solid var(--ink);min-height:1.3em;vertical-align:bottom;padding:0 4px}
+    .feld.kurz{min-width:10em}.feld.lang{min-width:100%;display:block;min-height:2.6em}
+    .ab-zeilen p{margin-top:12px}
+    [contenteditable]:focus{outline:2px solid var(--akzent);outline-offset:-2px}
+    @media print{
+      @page{size:A4;margin:14mm}
+      body{background:#fff!important;color:#000}
+      #titel,#kopf-legende,.nur-bildschirm,.ansicht:not(#praxis){display:none!important}
+      #praxis{display:block!important;padding:0;max-width:none}
+      #praxis>h2,#praxis>p{display:none}
+      body.druck-basis #ab-plus,body.druck-basis #ab-profi,body.druck-plus #ab-basis,body.druck-plus #ab-profi,body.druck-profi #ab-basis,body.druck-profi #ab-plus{display:none}
+      .arbeitsblatt{background:#fff;padding:0;margin:0;border-radius:0}
+      .arbeitsblatt+.arbeitsblatt{break-before:page}
+      .ab-tabelle td[contenteditable]{background:#fff;height:52px}
+      .arbeitsblatt a,.arbeitsblatt .o-link{color:#000!important;text-decoration:none!important}
+      pre{background:#f3f3f3}
+    }
+  </style>
+  <script>
+    function praxisSpringen(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    function praxisDrucken(welches) {
+      document.body.classList.remove('druck-basis', 'druck-plus', 'druck-profi');
+      if (welches) document.body.classList.add('druck-' + welches);
+      window.print();
+      setTimeout(() => document.body.classList.remove('druck-basis', 'druck-plus', 'druck-profi'), 500);
+    }
+    (() => { const d = new URLSearchParams(location.search).get('druck'); if (d) document.body.classList.add('druck-' + d); })();
+  </script>
+</section>

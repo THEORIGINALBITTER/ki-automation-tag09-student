@@ -1,0 +1,37 @@
+{
+  "kalenderwoche": 51,
+  "jahr": 2026,
+  "hinweis": "Übungsdaten, alle Angaben erfunden (Lindgrün Haustechnik GmbH, fiktiv).",
+  "vorgaenge": [
+    {
+      "nr": "A-2201",
+      "anfrage": "Badsanierung Komplettangebot",
+      "status": "angenommen",
+      "wohnflaeche_m2": 92
+    },
+    {
+      "nr": "A-2202",
+      "anfrage": "Wärmepumpe statt Ölheizung",
+      "status": "angebot_gesendet",
+      "wohnflaeche_m2": 140
+    },
+    {
+      "nr": "A-2203",
+      "anfrage": "Wärmepumpe für Altbau",
+      "status": "angaben_fehlen",
+      "wohnflaeche_m2": null
+    },
+    {
+      "nr": "A-2204",
+      "anfrage": "Austausch Gastherme",
+      "status": "angenommen",
+      "wohnflaeche_m2": 110
+    },
+    {
+      "nr": "A-2205",
+      "anfrage": "Fußbodenheizung Anbau",
+      "status": "angebot_gesendet",
+      "wohnflaeche_m2": 35
+    }
+  ]
+}
